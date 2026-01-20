@@ -1,0 +1,16 @@
+# Get all audio playback devices
+$devices = Get-AudioDevice -List | Where-Object { $_.Type -eq "Playback" }
+
+# Display available devices with numbers
+Write-Host "`nAvailable Audio Output Devices:" -ForegroundColor Green
+for ($i = 0; $i -lt $devices.Count; $i++) {
+    $status = if ($devices[$i].Default) { " (Current Default)" } else { "" }
+    Write-Host "[$i] $($devices[$i].Name)$status"
+}
+
+# Prompt for selection
+$selection = Read-Host "`nEnter the number of the device you want to use"
+
+# Set the selected device as default
+Set-AudioDevice -Index $devices[$selection].Index
+Write-Host "`nAudio output set to: $($devices[$selection].Name)" -ForegroundColor Cyan
